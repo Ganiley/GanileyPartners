@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GanileysHealth - African Healthcare Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .language-selector:hover .language-dropdown {
+            display: block;
+        }
+        
+        .disease-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-results {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+            
+            .mobile-menu.active {
+                display: block;
+            }
+        }
+        
+        .translation {
+            display: none;
+        }
+        
+        .translation.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Language Selector -->
+    <div class="fixed top-4 right-4 z-50 language-selector">
+        <button id="languageBtn" class="bg-green-600 text-white px-4 py-2 rounded-full flex items-center">
+            <i class="fas fa-globe mr-2"></i> English
+        </button>
+        <div class="language-dropdown hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+            <button data-lang="en" class="lang-option block w-full text-left px-4 py-2 text-gray-800 hover:bg-green-100">English</button>
+            <button data-lang="fr" class="lang-option block w-full text-left px-4 py-2 text-gray-800 hover:bg-green-100">Français</button>
+            <button data-lang="pt" class="lang-option block w-full text-left px-4 py-2 text-gray-800 hover:bg-green-100">Português</button>
+            <button data-lang="sw" class="lang-option block w-full text-left px-4 py-2 text-gray-800 hover:bg-green-100">Swahili</button>
+            <button data-lang="ar" class="lang-option block w-full text-left px-4 py-2 text-gray-800 hover:bg-green-100">العربية</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="bg-green-600 text-white p-3 rounded-full mr-3">
+                    <i class="fas fa-heartbeat text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-green-700">GanileysHealth</h1>
+            </div>
+            
+            <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Home" data-fr="Accueil" data-pt="Início" data-sw="Nyumbani" data-ar="الصفحة الرئيسية">Home</a>
+                <a href="#services" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Services" data-fr="Services" data-pt="Serviços" data-sw="Huduma" data-ar="الخدمات">Services</a>
+                <a href="#diseases" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Diseases" data-fr="Maladies" data-pt="Doenças" data-sw="Magonjwa" data-ar="الأمراض">Diseases</a>
+                <a href="#special" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Special Care" data-fr="Soins Spéciaux" data-pt="Cuidados Especiais" data-sw="Huduma Maalum" data-ar="رعاية خاصة">Special Care</a>
+                <a href="#library" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Library" data-fr="Bibliothèque" data-pt="Biblioteca" data-sw="Maktaba" data-ar="المكتبة">Library</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Contact" data-fr="Contact" data-pt="Contato" data-sw="Mawasiliano" data-ar="اتصل">Contact</a>
+            </nav>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu md:hidden bg-white py-2 px-4 shadow-md">
+            <div class="flex flex-col space-y-3">
+                <a href="#home" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Home" data-fr="Accueil" data-pt="Início" data-sw="Nyumbani" data-ar="الصفحة الرئيسية">Home</a>
+                <a href="#services" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Services" data-fr="Services" data-pt="Serviços" data-sw="Huduma" data-ar="الخدمات">Services</a>
+                <a href="#diseases" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Diseases" data-fr="Maladies" data-pt="Doenças" data-sw="Magonjwa" data-ar="الأمراض">Diseases</a>
+                <a href="#special" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Special Care" data-fr="Soins Spéciaux" data-pt="Cuidados Especiais" data-sw="Huduma Maalum" data-ar="رعاية خاصة">Special Care</a>
+                <a href="#library" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Library" data-fr="Bibliothèque" data-pt="Biblioteca" data-sw="Maktaba" data-ar="المكتبة">Library</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-green-600 font-medium" data-en="Contact" data-fr="Contact" data-pt="Contato" data-sw="Mawasiliano" data-ar="اتصل">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-r from-green-600 to-green-800 text-white py-20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6" data-en="Healthcare for All Africans" data-fr="Soins de santé pour tous les Africains" data-pt="Cuidados de Saúde para Todos os Africanos" data-sw="Huduma ya Afya kwa Waafrika Wote" data-ar="الرعاية الصحية لجميع الأفارقة">Healthcare for All Africans</h1>
+                <p class="text-xl mb-8" data-en="Access to quality healthcare information and services across Africa" data-fr="Accès à des informations et services de santé de qualité dans toute l'Afrique" data-pt="Acesso a informações e serviços de saúde de qualidade em toda a África" data-sw="Ufikiaji wa taarifa na huduma bora za afya barani Afrika" data-ar="الوصول إلى معلومات وخدمات الرعاية الصحية الجيدة في جميع أنحاء أفريقيا">Access to quality healthcare information and services across Africa</p>
+                <div class="relative w-full max-w-xl">
+                    <input type="text" id="searchInput" class="w-full py-4 px-6 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Search diseases, treatments, providers..." data-en-placeholder="Search diseases, treatments, providers..." data-fr-placeholder="Rechercher des maladies, traitements, prestataires..." data-pt-placeholder="Pesquisar doenças, tratamentos, provedores..." data-sw-placeholder="Tafuta magonjwa, matibabu, watoa huduma..." data-ar-placeholder="ابحث عن الأمراض والعلاجات ومقدمي الخدمات...">
+                    <button id="searchBtn" class="absolute right-2 top-2 bg-green-700 text-white p-2 rounded-full hover:bg-green-800">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div id="searchResults" class="search-results absolute z-10 w-full mt-2 bg-white rounded-lg shadow-lg hidden"></div>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="African healthcare workers" class="rounded-lg shadow-xl max-h-96">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800" data-en="Our Healthcare Services" data-fr="Nos Services de Santé" data-pt="Nossos Serviços de Saúde" data-sw="Huduma Zetu za Afya" data-ar="خدماتنا الصحية">Our Healthcare Services</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-green-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-database text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800" data-en="Health Database" data-fr="Base de Données de Santé" data-pt="Banco de Dados de Saúde" data-sw="Hifadhidata ya Afya" data-ar="قاعدة البيانات الصحية">Health Database</h3>
+                    <p class="text-gray-600" data-en="Comprehensive database of health providers, facilities and services across Africa" data-fr="Base de données complète des prestataires, établissements et services de santé en Afrique" data-pt="Banco de dados abrangente de provedores, instalações e serviços de saúde em toda a África" data-sw="Hifadhidata kamili ya watoa huduma, vifaa na huduma za afya barani Afrika" data-ar="قاعدة بيانات شاملة لمقدمي الرعاية الصحية والمرافق والخدمات في جميع أنحاء أفريقيا">Comprehensive database of health providers, facilities and services across Africa</p>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-book-medical text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800" data-en="Medical Library" data-fr="Bibliothèque Médicale" data-pt="Biblioteca Médica" data-sw="Maktaba ya Matibabu" data-ar="المكتبة الطبية">Medical Library</h3>
+                    <p class="text-gray-600" data-en="Open access to medical information, research and treatment guidelines" data-fr="Accès libre à l'information médicale, à la recherche et aux directives de traitement" data-pt="Acesso aberto a informações médicas, pesquisas e diretrizes de tratamento" data-sw="Ufikiaji wa taarifa za matibabu, utafiti na miongozo ya matibabu" data-ar="وصول مفتوح إلى المعلومات الطبية والأبحاث وإرشادات العلاج">Open access to medical information, research and treatment guidelines</p>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-headset text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800" data-en="Telemedicine" data-fr="Télémédecine" data-pt="Telemedicina" data-sw="Tiba ya Mtandaoni" data-ar="الطب عن بعد">Telemedicine</h3>
+                    <p class="text-gray-600" data-en="Remote consultations with healthcare professionals across Africa" data-fr="Consultations à distance avec des professionnels de santé à travers l'Afrique" data-pt="Consultas remotas com profissionais de saúde em toda a África" data-sw="Mashauriano ya mbali na wataalamu wa afya barani Afrika" data-ar="استشارات عن بعد مع متخصصي الرعاية الصحية في جميع أنحاء أفريقيا">Remote consultations with healthcare professionals across Africa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Diseases Section -->
+    <section id="diseases" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800" data-en="Top 10 Disease Killers in Africa" data-fr="Top 10 des Maladies Mortelles en Afrique" data-pt="Top 10 Doenças que Mais Matam na África" data-sw="Magomjwa 10 Yanayoua Zaidi Afrika" data-ar="أعلى 10 أمراض قاتلة في أفريقيا">Top 10 Disease Killers in Africa</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- Disease cards will be populated here -->
+            </div>
+            
+            <div class="mt-12 bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800" data-en="Disease Statistics in Africa" data-fr="Statistiques des Maladies en Afrique" data-pt="Estatísticas de Doenças na África" data-sw="Takwimu za Magonjwa Afrika" data-ar="إحصائيات الأمراض في أفريقيا">Disease Statistics in Africa</h3>
+                <p class="text-gray-600 mb-4" data-en="Africa faces a double burden of communicable and non-communicable diseases. While infectious diseases remain prevalent, chronic conditions are rising rapidly due to urbanization and lifestyle changes." data-fr="L'Afrique est confrontée à une double charge de maladies transmissibles et non transmissibles. Alors que les maladies infectieuses restent répandues, les affections chroniques augmentent rapidement en raison de l'urbanisation et des changements de mode de vie." data-pt="A África enfrenta uma dupla carga de doenças transmissíveis e não transmissíveis. Enquanto as doenças infecciosas permanecem prevalentes, as condições crônicas estão aumentando rapidamente devido à urbanização e mudanças no estilo de vida." data-sw="Afrika inakabiliwa na mzigo wa magonjwa ya kuambukiza na yasiyo ya kuambukiza. Wakati magonjwa ya kuambukiza yakiendelea kuenea, hali za muda mrefu zinaongezeka kwa kasi kutokana na ukataji na mabadiliko ya mtindo wa maisha." data-ar="تواجه أفريقيا عبئًا مزدوجًا من الأمراض المعدية وغير المعدية. في حين أن الأمراض المعدية لا تزال منتشرة ، فإن الحالات المزمنة آخذة في الارتفاع بسرعة بسبب التحضر وتغيرات نمط الحياة.">Africa faces a double burden of communicable and non-communicable diseases. While infectious diseases remain prevalent, chronic conditions are rising rapidly due to urbanization and lifestyle changes.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white">
+                        <thead>
+                            <tr class="bg-green-600 text-white">
+                                <th class="py-3 px-4 text-left" data-en="Disease" data-fr="Maladie" data-pt="Doença" data-sw="Ugonjwa" data-ar="المرض">Disease</th>
+                                <th class="py-3 px-4 text-left" data-en="Annual Deaths" data-fr="Décès Annuels" data-pt="Mortes Anuais" data-sw="Vifo vya Mwaka" data-ar="الوفيات السنوية">Annual Deaths</th>
+                                <th class="py-3 px-4 text-left" data-en="Affected Regions" data-fr="Régions Affectées" data-pt="Regiões Afetadas" data-sw="Mikoa Iliyoathirika" data-ar="المناطق المتضررة">Affected Regions</th>
+                                <th class="py-3 px-4 text-left" data-en="Prevention" data-fr="Prévention" data-pt="Prevenção" data-sw="Kinga" data-ar="الوقاية">Prevention</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="py-3 px-4" data-en="Malaria" data-fr="Paludisme" data-pt="Malária" data-sw="Malaria" data-ar="الملاريا">Malaria</td>
+                                <td class="py-3 px-4">600,000+</td>
+                                <td class="py-3 px-4" data-en="Sub-Saharan Africa" data-fr="Afrique Subsaharienne" data-pt="África Subsaariana" data-sw="Afrika Kusini kwa Sahara" data-ar="أفريقيا جنوب الصحراء">Sub-Saharan Africa</td>
+                                <td class="py-3 px-4" data-en="Mosquito nets, spraying" data-fr="Moustiquaires, pulvérisation" data-pt="Mosquiteiros, pulverização" data-sw="Vyandarua, dawa ya mbu" data-ar="الناموسيات ، الرش">Mosquito nets, spraying</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-3 px-4" data-en="HIV/AIDS" data-fr="VIH/SIDA" data-pt="HIV/AIDS" data-sw="Virusi vya UKIMWI" data-ar="فيروس نقص المناعة البشرية / الإيدز">HIV/AIDS</td>
+                                <td class="py-3 px-4">500,000+</td>
+                                <td class="py-3 px-4">Eastern & Southern Africa</td>
+                                <td class="py-3 px-4" data-en="Safe sex, ARVs" data-fr="Rapports protégés, ARV" data-pt="Sexo seguro, ARVs" data-sw="Ngono salama, dawa za ARV" data-ar="الجنس الآمن ، مضادات الفيروسات القهقرية">Safe sex, ARVs</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4" data-en="Lower Respiratory Infections" data-fr="Infections Respiratoires Inférieures" data-pt="Infecções Respiratórias Inferiores" data-sw="Maambukizi ya Chini ya Pumu" data-ar="التهابات الجهاز التنفسي السفلي">Lower Respiratory Infections</td>
+                                <td class="py-3 px-4">450,000+</td>
+                                <td class="py-3 px-4" data-en="All regions" data-fr="Toutes les régions" data-pt="Todas as regiões" data-sw="Mikoa yote" data-ar="جميع المناطق">All regions</td>
+                                <td class="py-3 px-4" data-en="Vaccination, clean air" data-fr="Vaccination, air pur" data-pt="Vacinação, ar limpo" data-sw="Chanjo, hewa safi" data-ar="التطعيم ، الهواء النظيف">Vaccination, clean air</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-3 px-4" data-en="Diarrheal Diseases" data-fr="Maladies Diarrhéiques" data-pt="Doenças Diarreicas" data-sw="Magonjwa ya Kuhara" data-ar="أمراض الإسهال">Diarrheal Diseases</td>
+                                <td class="py-3 px-4">400,000+</td>
+                                <td class="py-3 px-4" data-en="All regions" data-fr="Toutes les régions" data-pt="Todas as regiões" data-sw="Mikoa yote" data-ar="جميع المناطق">All regions</td>
+                                <td class="py-3 px-4" data-en="Clean water, sanitation" data-fr="Eau propre, assainissement" data-pt="Água limpa, saneamento" data-sw="Maji safi, usafi" data-ar="المياه النظيفة ، الصرف الصحي">Clean water, sanitation</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4" data-en="Tuberculosis" data-fr="Tuberculose" data-pt="Tuberculose" data-sw="Kifua Kikuu" data-ar="السل">Tuberculosis</td>
+                                <td class="py-3 px-4">350,000+</td>
+                                <td class="py-3 px-4">All regions</td>
+                                <td class="py-3 px-4" data-en="Vaccination, early treatment" data-fr="Vaccination, traitement précoce" data-pt="Vacinação, tratamento precoce" data-sw="Chanjo, matibabu ya mapema" data-ar="التطعيم ، العلاج المبكر">Vaccination, early treatment</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-3 px-4" data-en="Stroke" data-fr="AVC" data-pt="AVC" data-sw="Saratani ya Mshipa wa Damu" data-ar="السكتة الدماغية">Stroke</td>
+                                <td class="py-3 px-4">300,000+</td>
+                                <td class="py-3 px-4">All regions</td>
+                                <td class="py-3 px-4" data-en="Healthy diet, exercise" data-fr="Alimentation saine, exercice" data-pt="Dieta saudável, exercício" data-sw="Lishe bora, mazoezi" data-ar="نظام غذائي صحي ، ممارسة الرياضة">Healthy diet, exercise</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4" data-en="Ischemic Heart Disease" data-fr="Cardiopathie Ischémique" data-pt="Doença Cardíaca Isquêmica" data-sw="Ugonjwa wa Moyo wa Ischemic" data-ar="مرض القلب الإقفاري">Ischemic Heart Disease</td>
+                                <td class="py-3 px-4">250,000+</td>
+                                <td class="py-3 px-4">All regions</td>
+                                <td class="py-3 px-4" data-en="Healthy lifestyle, checkups" data-fr="Mode de vie sain, bilans de santé" data-pt="Estilo de vida saudável, exames" data-sw="Mtindo wa maisha bora, uchunguzi" data-ar="نمط الحياة الصحي ، الفحوصات">Healthy lifestyle, checkups</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-3 px-4" data-en="Meningitis" data-fr="Méningite" data-pt="Meningite" data-sw="Ugonjwa wa Meningitis" data-ar="التهاب السحايا">Meningitis</td>
+                                <td class="py-3 px-4">200,000+</td>
+                                <td class="py-3 px-4" data-en="Meningitis Belt" data-fr="Ceinture de la Méningite" data-pt="Cinturão da Meningite" data-sw="Ukanda wa Meningitis" data-ar="حزام التهاب السحايا">Meningitis Belt</td>
+                                <td class="py-3 px-4" data-en="Vaccination" data-fr="Vaccination" data-pt="Vacinação" data-sw="Chanjo" data-ar="التطعيم">Vaccination</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4" data-en="Protein-Energy Malnutrition" data-fr="Malnutrition Protéino-Énergétique" data-pt="Desnutrição Proteico-Calórica" data-sw="Utabiti wa Madini ya Protini" data-ar="سوء التغذية البروتيني">Protein-Energy Malnutrition</td>
+                                <td class="py-3 px-4">180,000+</td>
+                                <td class="py-3 px-4" data-en="Conflict zones, Sahel" data-fr="Zones de conflit, Sahel" data-pt="Zonas de conflito, Sahel" data-sw="Maeneo ya migogoro, Sahel" data-ar="مناطق الصراع ، الساحل">Conflict zones, Sahel</td>
+                                <td class="py-3 px-4" data-en="Nutrition programs" data-fr="Programmes de nutrition" data-pt="Programas de nutrição" data-sw="Mipango ya lishe" data-ar="برامج التغذية">Nutrition programs</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-3 px-4" data-en="Neonatal Conditions" data-fr="Affections Néonatales" data-pt="Condições Neonatais" data-sw="Hali za Watoto Wachanga" data-ar="الحالات الوليدية">Neonatal Conditions</td>
+                                <td class="py-3 px-4">150,000+</td>
+                                <td class="py-3 px-4">All regions</td>
+                                <td class="py-3 px-4" data-en="Prenatal care, clean delivery" data-fr="Soins prénatals, accouchement propre" data-pt="Pré-natal, parto limpo" data-sw="Utunzaji wa kabla ya kujifungua, ujifunguzaji safi" data-ar="رعاية ما قبل الولادة ، الولادة النظيفة">Prenatal care, clean delivery</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Care Sections -->
+    <section id="special" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800" data-en="Specialized Healthcare" data-fr="Soins de Santé Spécialisés" data-pt="Cuidados de Saúde Especializados" data-sw="Huduma Maalum za Afya" data-ar="الرعاية الصحية المتخصصة">Specialized Healthcare</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Maternal Health -->
+                <div class="bg-pink-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="bg-pink-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-female text-pink-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800" data-en="Maternal Health" data-fr="Santé Maternelle" data-pt="Saúde Materna" data-sw="Afya ya Uzazi" data-ar="صحة الأم">Maternal Health</h3>
+                    <p class="text-gray-600 mb-4" data-en="Comprehensive care for women before, during and after pregnancy" data-fr="Soins complets pour les femmes avant, pendant et après la grossesse" data-pt="Cuidados abrangentes para mulheres antes, durante e após a gravidez" data-sw="Utunzaji kamili kwa wanawake kabla, wakati na baada ya ujauzito" data-ar="رعاية شاملة للنساء قبل وأثناء وبعد الحمل">Comprehensive care for women before, during and after pregnancy</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-pink-500 mr-2"></i>
+                            <span data-en="Prenatal care" data-fr="Soins prénatals" data-pt="Pré-natal" data-sw="Utunzaji wa kabla ya kujifungua" data-ar="رعاية ما قبل الولادة">Prenatal care</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-pink-500 mr-2"></i>
+                            <span data-en="Safe delivery services" data-fr="Services d'accouchement sécurisé" data-pt="Serviços de parto seguro" data-sw="Huduma salama za kujifungulia" data-ar="خدمات الولادة الآمنة">Safe delivery services</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-pink-500 mr-2"></i>
+                            <span data-en="Postnatal support" data-fr="Soutien postnatal" data-pt="Apoio pós-natal" data-sw="Msaada baada ya kujifungua" data-ar="الدعم بعد الولادة">Postnatal support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-pink-500 mr-2"></i>
+                            <span data-en="Family planning" data-fr="Planification familiale" data-pt="Planejamento familiar" data-sw="Mipango ya familia" data-ar="تنظيم الأسرة">Family planning</span>
+                        </li>
+                    </ul>
+                    <button class="mt-4 bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition duration-300" data-en="Learn More" data-fr="En savoir plus" data-pt="Saiba mais" data-sw="Jifunze Zaidi" data-ar="تعلم المزيد">Learn More</button>
+                </div>
+                
+                <!-- Child Health -->
+                <div class="bg-blue-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-baby text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800" data-en="Child Health" data-fr="Santé de l'Enfant" data-pt="Saúde da Criança" data-sw="Afya ya Watoto" data-ar="صحة الطفل">Child Health</h3>
+                    <p class="text-gray-600 mb-4" data-en="Specialized healthcare services for children under 5 years" data-fr="Services de santé spécialisés pour les enfants de moins de 5 ans" data-pt="Serviços de saúde especializados para crianças menores de 5 anos" data-sw="Huduma maalum za afya kwa watoto chini ya miaka 5" data-ar="خدمات الرعاية الصحية المتخصصة للأطفال دون سن الخامسة">Specialized healthcare services for children under 5 years</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                            <span data-en="Immunization programs" data-fr="Programmes de vaccination" data-pt="Programas de imunização" data-sw="Mipango ya chanjo" data-ar="برامج التحصين">Immunization programs</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                            <span data-en="Nutrition monitoring" data-fr="Surveillance nutritionnelle" data-pt="Monitoramento nutricional" data-sw="Ufuatiliaji wa lishe" data-ar="مراقبة التغذية">Nutrition monitoring</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                            <span data-en="Treatment of childhood illnesses" data-fr="Traitement des maladies infantiles" data-pt="Tratamento de doenças infantis" data-sw="Matibabu ya magonjwa ya watoto" data-ar="علاج أمراض الطفولة">Treatment of childhood illnesses</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                            <span data-en="Growth monitoring" data-fr="Surveillance de la croissance" data-pt="Monitoramento do crescimento" data-sw="Ufuatiliaji wa ukuaji" data-ar="مراقبة النمو">Growth monitoring</span>
+                        </li>
+                    </ul>
+                    <button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300" data-en="Learn More" data-fr="En savoir plus" data-pt="Saiba mais" data-sw="Jifunze Zaidi" data-ar="تعلم المزيد">Learn More</button>
+                </div>
+                
+                <!-- Mental Health -->
+                <div class="bg-purple-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-brain text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800" data-en="Mental Health" data-fr="Santé Mentale" data-pt="Saúde Mental" data-sw="Afya ya Akili" data-ar="الصحة النفسية">Mental Health</h3>
+                    <p class="text-gray-600 mb-4" data-en="Support and treatment for mental health conditions" data-fr="Soutien et traitement pour les problèmes de santé mentale" data-pt="Apoio e tratamento para condições de saúde mental" data-sw="Msaada na matibabu ya shida za akili" data-ar="الدعم والعلاج للحالات النفسية">Support and treatment for mental health conditions</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                            <span data-en="Depression and anxiety" data-fr="Dépression et anxiété" data-pt="Depressão e ansiedade" data-sw="Unyogovu na wasiwasi" data-ar="الاكتئاب والقلق">Depression and anxiety</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                            <span data-en="Post-traumatic stress" data-fr="Stress post-traumatique" data-pt="Estresse pós-traumático" data-sw="Mkazo baada ya trauma" data-ar="الإجهاد اللاحق للصدمة">Post-traumatic stress</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                            <span data-en="Substance abuse" data-fr="Toxicomanie" data-pt="Abuso de substâncias" data-sw="Matumizi mabaya ya dawa za kulevya" data-ar="إدمان المخدرات">Substance abuse</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-purple-500 mr-2"></i>
+                            <span data-en="Community support groups" data-fr="Groupes de soutien communautaires" data-pt="Grupos de apoio comunitário" data-sw="Vikundi vya msaada vya jamii" data-ar="مجموعات دعم المجتمع">Community support groups</span>
+                        </li>
+                    </ul>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition duration-300" data-en="Learn More" data-fr="En savoir plus" data-pt="Saiba mais" data-sw="Jifunze Zaidi" data-ar="تعلم المزيد">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Healthcare Library -->
+    <section id="library" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800" data-en="Healthcare Information Library" data-fr="Bibliothèque d'Informations sur la Santé" data-pt="Biblioteca de Informações de Saúde" data-sw="Maktaba ya Taarifa za Afya" data-ar="مكتبة المعلومات الصحية">Healthcare Information Library</h2>
+            
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col md:flex-row items-center mb-8">
+                    <div class="md:w-1/2 mb-6 md:mb-0">
+                        <h3 class="text-2xl font-semibold mb-4 text-gray-800" data-en="Search Our Medical Library" data-fr="Rechercher dans Notre Bibliothèque Médicale" data-pt="Pesquise Nossa Biblioteca Médica" data-sw="Tafuta Katika Maktaba Yetu ya Matibabu" data-ar="ابحث في مكتبتنا الطبية">Search Our Medical Library</h3>
+                        <p class="text-gray-600 mb-4" data-en="Access reliable information on diseases, treatments and preventive measures" data-fr="Accédez à des informations fiables sur les maladies, les traitements et les mesures préventives" data-pt="Acesse informações confiáveis sobre doenças, tratamentos e medidas preventivas" data-sw="Pata taarifa za kuaminika kuhusu magonjwa, matibabu na hatua za kinga" data-ar="الوصول إلى معلومات موثوقة عن الأمراض والعلاجات والتدابير الوقائية">Access reliable information on diseases, treatments and preventive measures</p>
+                    </div>
+                    <div class="md:w-1/2 md:pl-8">
+                        <div class="relative">
+                            <input type="text" id="librarySearch" class="w-full py-3 px-6 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Search by disease, symptom or treatment..." data-en-placeholder="Search by disease, symptom or treatment..." data-fr-placeholder="Recherche par maladie, symptôme ou traitement..." data-pt-placeholder="Pesquise por doença, sintoma ou tratamento..." data-sw-placeholder="Tafuta kwa ugonjwa, dalili au matibabu..." data-ar-placeholder="ابحث حسب المرض أو العرض أو العلاج...">
+                            <button id="librarySearchBtn" class="absolute right-2 top-2 bg-green-600 text-white p-2 rounded-lg hover:bg-green-700">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition duration-300">
+                        <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-book-medical text-green-600"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2" data-en="Disease Guides" data-fr="Guides des Maladies" data-pt="Guias de Doenças" data-sw="Mwongozo wa Magonjwa" data-ar="أدلة الأمراض">Disease Guides</h4>
+                        <p class="text-gray-600 mb-4" data-en="Comprehensive information on common diseases in Africa" data-fr="Informations complètes sur les maladies courantes en Afrique" data-pt="Informações abrangentes sobre doenças comuns na África" data-sw="Taarifa kamili kuhusu magonjwa ya kawaida barani Afrika" data-ar="معلومات شاملة عن الأمراض الشائعة في أفريقيا">Comprehensive information on common diseases in Africa</p>
+                        <button class="text-green-600 font-medium flex items-center" data-en="Browse Guides" data-fr="Parcourir les Guides" data-pt="Navegar pelos Guias" data-sw="Vinjari Miongozo" data-ar="تصفح الأدلة">Browse Guides <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition duration-300">
+                        <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-procedures text-blue-600"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2" data-en="Treatment Protocols" data-fr="Protocoles de Traitement" data-pt="Protocolos de Tratamento" data-sw="Mbinu za Matibabu" data-ar="بروتوكولات العلاج">Treatment Protocols</h4>
+                        <p class="text-gray-600 mb-4" data-en="Evidence-based treatment guidelines for healthcare providers" data-fr="Directives de traitement fondées sur des preuves pour les prestataires de soins" data-pt="Diretrizes de tratamento baseadas em evidências para profissionais de saúde" data-sw="Miongozo ya matibabu yenye uthibitisho kwa watoa huduma za afya" data-ar="إرشادات العلاج القائمة على الأدلة لمقدمي الرعاية الصحية">Evidence-based treatment guidelines for healthcare providers</p>
+                        <button class="text-blue-600 font-medium flex items-center" data-en="View Protocols" data-fr="Voir les Protocoles" data-pt="Ver Protocolos" data-sw="Tazama Mbinu" data-ar="عرض البروتوكولات">View Protocols <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition duration-300">
+                        <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-virus text-purple-600"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2" data-en="Prevention Resources" data-fr="Ressources de Prévention" data-pt="Recursos de Prevenção" data-sw="Rasilimali za Kinga" data-ar="موارد الوقاية">Prevention Resources</h4>
+                        <p class="text-gray-600 mb-4" data-en="Educational materials for disease prevention and health promotion" data-fr="Matériel éducatif pour la prévention des maladies et la promotion de la santé" data-pt="Materiais educacionais para prevenção de doenças e promoção da saúde" data-sw="Nyenzo za kielimu kwa kinga ya magonjwa na kuendeleza afya" data-ar="مواد تعليمية للوقاية من الأمراض وتعزيز الصحة">Educational materials for disease prevention and health promotion</p>
+                        <button class="text-purple-600 font-medium flex items-center" data-en="Access Resources" data-fr="Accéder aux Ressources" data-pt="Acessar Recursos" data-sw="Pata Rasilimali" data-ar="الوصول إلى الموارد">Access Resources <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+                
+                <div class="mt-10 bg-green-50 p-6 rounded-lg">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-2/3 mb-6 md:mb-0">
+                            <h3 class="text-xl font-semibold mb-2" data-en="Open Healthcare Library Partnership" data-fr="Partenariat avec la Bibliothèque de Santé Ouverte" data-pt="Parceria com a Biblioteca de Saúde Aberta" data-sw="Ushirikiano wa Maktaba ya Afya ya Wazi" data-ar="شراكة مكتبة الرعاية الصحية المفتوحة">Open Healthcare Library Partnership</h3>
+                            <p class="text-gray-700" data-en="We've partnered with the Open Healthcare Library to provide free access to medical knowledge across Africa" data-fr="Nous avons collaboré avec la Bibliothèque de Santé Ouverte pour fournir un accès libre aux connaissances médicales en Afrique" data-pt="Fizemos uma parceria com a Biblioteca de Saúde Aberta para fornecer acesso gratuito ao conhecimento médico em toda a África" data-sw="Tumeungana na Maktaba ya Afya ya Wazi kutoa ufikiaji wa bure wa maarifa ya matibabu barani Afrika" data-ar="لقد تعاونا مع مكتبة الرعاية الصحية المفتوحة لتوفير وصول مجاني إلى المعرفة الطبية في جميع أنحاء أفريقيا">We've partnered with the Open Healthcare Library to provide free access to medical knowledge across Africa</p>
+                        </div>
+                        <div class="md:w-1/3 md:pl-6">
+                            <a href="https://openhealthcarelibrary.org" target="_blank" class="block bg-green-600 text-white text-center py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300" data-en="Visit Open Library" data-fr="Visiter la Bibliothèque Ouverte" data-pt="Visitar Biblioteca Aberta" data-sw="Tembelea Maktaba ya Wazi" data-ar="زيارة المكتبة المفتوحة">Visit Open Library</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800" data-en="Contact Us" data-fr="Contactez-Nous" data-pt="Contate-Nos" data-sw="Wasiliana Nasi" data-ar="اتصل بنا">Contact Us</h2>
+            
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <div class="bg-green-50 p-8 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-6 text-gray-800" data-en="Get in Touch" data-fr="Entrer en Contact" data-pt="Entre em Contato" data-sw="Pata Mawasiliano" data-ar="ابقى على تواصل">Get in Touch</h3>
+                        
+                        <form id="contactForm" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2" data-en="Your Name" data-fr="Votre Nom" data-pt="Seu Nome" data-sw="Jina Lako" data-ar="اسمك">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2" data-en="Email Address" data-fr="Adresse Email" data-pt="Endereço de Email" data-sw="Anwani ya Barua Pepe" data-ar="عنوان البريد الإلكتروني">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-gray-700 mb-2" data-en="Subject" data-fr="Sujet" data-pt="Assunto" data-sw="Somo" data-ar="موضوع">Subject</label>
+                                <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-700 mb-2" data-en="Message" data-fr="Message" data-pt="Mensagem" data-sw="Ujumbe" data-ar="رسالة">Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition duration-300 w-full" data-en="Send Message" data-fr="Envoyer le Message" data-pt="Enviar Mensagem" data-sw="Tuma Ujumbe" data-ar="إرسال الرسالة">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-md h-full">
+                        <h3 class="text-xl font-semibold mb-6 text-gray-800" data-en="Our Information" data-fr="Nos Informations" data-pt="Nossas Informações" data-sw="Taarifa Zetu" data-ar="معلوماتنا">Our Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-map-marker-alt text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800 mb-1" data-en="Headquarters" data-fr="Siège Social" data-pt="Sede" data-sw="Makao Makuu" data-ar="المقر الرئيسي">Headquarters</h4>
+                                    <p class="text-gray-600" data-en="Nairobi, Kenya | Lagos, Nigeria | Johannesburg, South Africa" data-fr="Nairobi, Kenya | Lagos, Nigeria | Johannesburg, Afrique du Sud" data-pt="Nairóbi, Quênia | Lagos, Nigéria | Joanesburgo, África do Sul" data-sw="Nairobi, Kenya | Lagos, Nigeria | Johannesburg, Afrika Kusini" data-ar="نيروبي ، كينيا | لاغوس ، نيجيريا | جوهانسبرج ، جنوب أفريقيا">Nairobi, Kenya | Lagos, Nigeria | Johannesburg, South Africa</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-phone-alt text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800 mb-1" data-en="Contact Numbers" data-fr="Numéros de Contact" data-pt="Números de Contato" data-sw="Nambari za Mawasiliano" data-ar="أرقام الاتصال">Contact Numbers</h4>
+                                    <p class="text-gray-600">+254 700 123456 (Kenya)<br>+234 800 1234567 (Nigeria)<br>+27 800 123456 (South Africa)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-envelope text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800 mb-1">Email</h4>
+                                    <p class="text-gray-600">info@ganileyshealth.org<br>support@ganileyshealth.org</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-clock text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800 mb-1" data-en="Working Hours" data-fr="Heures de Travail" data-pt="Horário de Funcionamento" data-sw="Saa za Kazi" data-ar="ساعات العمل">Working Hours</h4>
+                                    <p class="text-gray-600" data-en="Monday - Friday: 8:00 AM - 5:00 PM" data-fr="Lundi - Vendredi: 8h00 - 17h00" data-pt="Segunda - Sexta: 8:00 - 17:00" data-sw="Jumatatu - Ijumaa: 8:00 asubuhi - 5:00 jioni" data-ar="الاثنين - الجمعة: 8:00 صباحًا - 5:00 مساءً">Monday - Friday: 8:00 AM - 5:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-medium text-gray-800 mb-4" data-en="Follow Us" data-fr="Suivez-Nous" data-pt="Siga-Nos" data-sw="Tufuatilie" data-ar="تابعنا">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-700 transition duration-300">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-700 transition duration-300">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-700 transition duration-300">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-700 transition duration-300">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-600 text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">GanileysHealth</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4" data-en="Providing accessible healthcare solutions across Africa" data-fr="Fournir des solutions de santé accessibles à travers l'Afrique" data-pt="Fornecendo soluções de saúde acessíveis em toda a África" data-sw="Kutoa suluhu za afya zinazopatikana barani Afrika" data-ar="توفير حلول الرعاية الصحية المتاحة في جميع أنحاء أفريقيا">Providing accessible healthcare solutions across Africa</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4" data-en="Quick Links" data-fr="Liens Rapides" data-pt="Links Rápidos" data-sw="Viungo vya Haraka" data-ar="روابط سريعة">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300 nav-link" data-en="Home" data-fr="Accueil" data-pt="Início" data-sw="Nyumbani" data-ar="الصفحة الرئيسية">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition duration-300 nav-link" data-en="Services" data-fr="Services" data-pt="Serviços" data-sw="Huduma" data-ar="الخدمات">Services</a></li>
+                        <li><a href="#diseases" class="text-gray-400 hover:text-white transition duration-300 nav-link" data-en="Diseases" data-fr="Maladies" data-pt="Doenças" data-sw="Magomjwa" data-ar="الأمراض">Diseases</a></li>
+                        <li><a href="#special" class="text-gray-400 hover:text-white transition duration-300 nav-link" data-en="Special Care" data-fr="Soins Spéciaux" data-pt="Cuidados Especiais" data-sw="Huduma Maalum" data-ar="رعاية خاصة">Special Care</a></li>
+                        <li><a href="#library" class="text-gray-400 hover:text-white transition duration-300 nav-link" data-en="Library" data-fr="Bibliothèque" data-pt="Biblioteca" data-sw="Maktaba" data-ar="المكتبة">Library</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300 nav-link" data-en="Contact" data-fr="Contact" data-pt="Contato" data-sw="Mawasiliano" data-ar="اتصل">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4" data-en="Our Services" data-fr="Nos Services" data-pt="Nossos Serviços" data-sw="Huduma Zetu" data-ar="خدماتنا">Our Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" data-en="Health Database" data-fr="Base de Données de Santé" data-pt="Banco de Dados de Saúde" data-sw="Hifadhidata ya Afya" data-ar="قاعدة البيانات الصحية">Health Database</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" data-en="Medical Library" data-fr="Bibliothèque Médicale" data-pt="Biblioteca Médica" data-sw="Maktaba ya Matibabu" data-ar="المكتبة الطبية">Medical Library</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" data-en="Telemedicine" data-fr="Télémédecine" data-pt="Telemedicina" data-sw="Tiba ya Mtandaoni" data-ar="الطب عن بعد">Telemedicine</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" data-en="Maternal Health" data-fr="Santé Maternelle" data-pt="Saúde Materna" data-sw="Afya ya Uzazi" data-ar="صحة الأم">Maternal Health</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" data-en="Child Health" data-fr="Santé de l'Enfant" data-pt="Saúde da Criança" data-sw="Afya ya Watoto" data-ar="صحة الطفل">Child Health</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300" data-en="Mental Health" data-fr="Santé Mentale" data-pt="Saúde Mental" data-sw="Afya ya Akili" data-ar="الصحة النفسية">Mental Health</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4" data-en="Newsletter" data-fr="Bulletin d'Information" data-pt="Boletim de Notícias" data-sw="Barua pepe ya Habari" data-ar="النشرة الإخبارية">Newsletter</h4>
+                    <p class="text-gray-400 mb-4" data-en="Subscribe to our newsletter for the latest health updates" data-fr="Abonnez-vous à notre bulletin pour les dernières mises à jour sur la santé" data-pt="Assine nossa newsletter para as últimas atualizações de saúde" data-sw="Jiandikishe kwa barua pepe yetu ya habari kwa sasisho za hivi karibuni za afya" data-ar="اشترك في نشرتنا الإخبارية للحصول على آخر التحديثات الصحية">Subscribe to our newsletter for the latest health updates</p>
+                    <form class="flex">
+                        <input type="email" class="px-4 py-2 w-full rounded-l-lg focus:outline-none text-gray-800" placeholder="Your email" data-en-placeholder="Your email" data-fr-placeholder="Votre email" data-pt-placeholder="Seu email" data-sw-placeholder="Barua pepe yako" data-ar-placeholder="بريدك الإلكتروني">
+                        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-r-lg hover:bg-green-700 transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400" data-en="© 2025 GnaileysHealth. All rights reserved." data-fr="© 2025 GnaileysHealth. Tous droits réservés." data-pt="© 2025 GnaileysHealth. Todos os direitos reservados." data-sw="© 2025 GnaileysHealth. Haki zote zimehifadhiwa." data-ar="© 2025 GnaileysHealth. كل الحقوق محفوظة.">© 2025 GnaileysHealth. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300" data-en="Privacy Policy" data-fr="Politique de Confidentialité" data-pt="Política de Privacidade" data-sw="Sera ya Faragha" data-ar="سياسة الخصوصية">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300" data-en="Terms of Service" data-fr="Conditions d'Utilisation" data-pt="Termos de Serviço" data-sw="Masharti ya Huduma" data-ar="شروط الخدمة">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Language selector
+        const languageBtn = document.getElementById('languageBtn');
+        const languageDropdown = document.querySelector('.language-dropdown');
+        
+        languageBtn.addEventListener('click', () => {
+            languageDropdown.classList.toggle('hidden');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!languageBtn.contains(e.target) && !languageDropdown.contains(e.target)) {
+                languageDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Disease data
+        const diseases = [
+            {
+                name: "Malaria",
+                deaths: "600,000+",
+                icon: "fas fa-bug",
+                color: "red",
+                desc: "Mosquito-borne disease causing fever, chills and flu-like illness"
+            },
+            {
+                name: "HIV/AIDS",
+                deaths: "500,000+",
+                icon: "fas fa-virus",
+                color: "purple",
+                desc: "Viral infection that attacks the immune system"
+            },
+            {
+                name: "Lower Respiratory Infections",
+                deaths: "450,000+",
+                icon: "fas fa-lungs",
+                color: "blue",
+                desc: "Infections in lungs and airways including pneumonia"
+            },
+            {
+                name: "Diarrheal Diseases",
+                deaths: "400,000+",
+                icon: "fas fa-toilet",
+                color: "orange",
+                desc: "Often caused by contaminated food/water leading to dehydration"
+            },
+            {
+                name: "Tuberculosis",
+                deaths: "350,000+",
+                icon: "fas fa-lungs-virus",
+                color: "green",
+                desc: "Bacterial infection mainly affecting the lungs"
+            },
+            {
+                name: "Stroke",
+                deaths: "300,000+",
+                icon: "fas fa-brain",
+                color: "indigo",
+                desc: "Interruption of blood supply to part of the brain"
+            },
+            {
+                name: "Ischemic Heart Disease",
+                deaths: "250,000+",
+                icon: "fas fa-heart",
+                color: "pink",
+                desc: "Narrowing of heart arteries reducing blood flow"
+            },
+            {
+                name: "Meningitis",
+                deaths: "200,000+",
+                icon: "fas fa-head-side-virus",
+                color: "teal",
+                desc: "Inflammation of membranes surrounding brain and spinal cord"
+            },
+            {
+                name: "Protein-Energy Malnutrition",
+                deaths: "180,000+",
+                icon: "fas fa-utensils",
+                color: "yellow",
+                desc: "Severe deficiency of protein and calories"
+            },
+            {
+                name: "Neonatal Conditions",
+                deaths: "150,000+",
+                icon: "fas fa-baby",
+                color: "gray",
+                desc: "Health issues affecting
+</body>
+</html>
